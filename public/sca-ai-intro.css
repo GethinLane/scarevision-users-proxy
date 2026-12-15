@@ -112,7 +112,7 @@
   color: #34a06e;
 }
 
-/* Blue — 3 Free Credits */
+/* Blue — video */
 .sca-ai-feat--blue .sca-ai-feat-icon {
   background: rgba(29, 78, 216, 0.07);
   color: #4a82e0;
@@ -221,4 +221,50 @@
     gap: 10px;
     padding: 14px 16px;
   }
+}
+
+/* Native dialog keeps keyboard focus inside the introduction. */
+dialog.sca-ai-intro {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  border: 0;
+  width: min(430px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 40px 26px 22px;
+  text-align: center;
+  color: #253551;
+}
+.sca-ai-intro::backdrop {
+  background: rgba(15, 23, 42, .38);
+  backdrop-filter: blur(6px);
+}
+.sca-ai-intro .sca-ai-title { font-size: 22px; letter-spacing: -.025em; }
+.sca-ai-intro .sca-ai-features {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 8px;
+  padding: 14px 0;
+  margin-bottom: 18px;
+  border-color: #e6eaf2;
+}
+.sca-ai-intro .sca-ai-feat { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.sca-ai-intro .sca-ai-explain { margin: 0 0 16px; color: #46546b; line-height: 1.55; }
+.sca-ai-intro .sca-ai-btn-go { margin-top: 4px; min-height: 48px; line-height: 1.35; }
+.sca-ai-intro .sca-ai-links { margin-top: 6px; }
+.sca-ai-intro .sca-ai-close, .sca-ai-intro .sca-ai-link { color: #51617a; min-height: 40px; min-width: 40px; }
+.sca-ai-intro .sca-ai-close { top: 4px; right: 4px; font-size: 23px; }
+.sca-ai-intro button:focus-visible { outline: 3px solid #4577df; outline-offset: 3px; }
+@media (max-width: 440px) {
+  dialog.sca-ai-intro { padding: 42px 18px 14px; }
+  .sca-ai-intro .sca-ai-feat { flex-direction: column; font-size: 13px; }
+  .sca-ai-intro .sca-ai-btn-go { padding: 12px 8px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.sca-ai-intro { animation: none; }
 }
