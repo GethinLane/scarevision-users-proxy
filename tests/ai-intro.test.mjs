@@ -50,10 +50,12 @@ function fixture({ local = false, remote = false, href = site + "/ai-patient?cas
   return { visit, requests, location, storage, get popup() { return popup; }, get followed() { return followed; } };
 }
 
-test("first click introduces the matching email and a single way forward", async () => {
+test("first click offers Google or any email and a single way forward", async () => {
   const f = fixture();
   await f.visit();
-  assert.match(f.popup.innerHTML, /same email you use for scarevision.co.uk/);
+  assert.match(f.popup.innerHTML, /Google or any email address/);
+  assert.match(f.popup.innerHTML, /code sent to your scarevision\.co\.uk email/);
+  assert.doesNotMatch(f.popup.innerHTML, /use the same email/i);
   assert.match(f.popup.innerHTML, /selected cases/);
   assert.doesNotMatch(f.popup.innerHTML, /credits|previous AI|already set up|reset|msopen/i);
   f.popup.controls[".sca-ai-btn-go"].onclick();

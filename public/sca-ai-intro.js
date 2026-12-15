@@ -105,7 +105,7 @@
       '</div>' +
       '<div id="sca-ai-description">' +
         '<p class="sca-ai-explain">Practise with an AI patient by phone or, on selected cases, by video. Get personalised feedback after your consultation.</p>' +
-        '<p class="sca-ai-explain">Create your AI account with <strong>the same email you use for scarevision.co.uk</strong> so we can match your membership automatically.</p>' +
+        '<p class="sca-ai-explain">Set up your free AI login with <strong>Google or any email address</strong>. If you use a different email, you can link your membership with a code sent to your scarevision.co.uk email.</p>' +
       '</div>' +
       '<button class="sca-ai-btn-go" type="button" autofocus>Continue to SCA Revision AI <span aria-hidden="true">&rarr;</span></button>' +
       '<div class="sca-ai-links"><button class="sca-ai-link" type="button">Maybe later</button></div>';
